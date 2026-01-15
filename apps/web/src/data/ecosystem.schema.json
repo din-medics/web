@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://base.org/schemas/ecosystem.schema.json",
+  "title": "Base Ecosystem Entry List",
+  "type": "array",
+  "items": {
+    "title": "Ecosystem Entry",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["name", "description", "url", "imageUrl", "category", "subcategory"],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80,
+        "description": "Project name"
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Short description (keep under 200 characters)"
+      },
+      "url": {
+        "type": "string",
+        "minLength": 1,
+        "format": "uri",
+        "description": "Project website URL"
+      },
+      "imageUrl": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Path to a logo asset (typically under /images/partners/)"
+      },
+      "category": {
+        "type": "string",
+        "enum": ["ai", "consumer", "defi", "infra", "onramp", "wallet"],
+        "description": "Top-level ecosystem category"
+      },
+      "subcategory": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40,
+        "description": "Category-specific subcategory value"
+      }
+    }
+  }
+}
